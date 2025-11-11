@@ -1,6 +1,10 @@
 from fastapi import FastAPI, Depends, HTTPException
 from sqlalchemy.orm import Session
 from app.database import SessionLocal, engine, Base
+from app.models import user, book, reservation
+
+# Crea las tablas en la BBDD (si no existen)
+Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
     title="Gestion de reservas de libros",
