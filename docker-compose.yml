@@ -8,10 +8,14 @@ services:
       - ./app:/app
     environment:
       - DATABASE_URL=${DATABASE_URL}
-    depends_on:
-      - postgres 
+
     env_file:
       - .env
+
+    restart: unless-stopped
+    depends_on:
+      - postgres 
+
 
 
   postgres: 

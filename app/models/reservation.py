@@ -1,7 +1,7 @@
 import datetime
 from sqlalchemy import Column, Integer, DateTime, ForeignKey
 from sqlalchemy.orm import relationship
-from app.database import Base
+from database import Base
 
 class Reservation(Base):
     __tablename__ = "reservations"
