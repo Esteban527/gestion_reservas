@@ -4,6 +4,7 @@ from database import SessionLocal, engine, Base
 from models import user, book, reservation
 from api.deps import get_db
 from sqlalchemy import text
+from api import books, reservations
 
 # Crea las tablas en la base de datos (si no existen)
 try:
@@ -32,3 +33,6 @@ def check_db_connection(db: Session = Depends(get_db)):
         return {"status": "ok", "message": "Conexión a la base de datos exitosa."}
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Error de conexión a BBDD: {e}")
+    
+app.include_router(books.router)
+app.include_router(reservations.router)

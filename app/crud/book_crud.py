@@ -8,11 +8,11 @@ def get_by_title(db: Session, title: str):
     """
     return db.query(models_book.Book).filter(models_book.Book.title.ilike(f"%{title}%")).first()
 
-def get_books(db: Session, skip: int = 0, limit: int = 100):
+def get_books(db: Session, limit: int = 100):
     """
     Devuelve una lista de todos los libros.
     """
-    return db.query(models_book.Book).offset(skip).limit(limit).all()
+    return db.query(models_book.Book).limit(limit).all()
 
 def create(db: Session, book: schemas_book.BookCreate):
     """
