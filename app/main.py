@@ -4,7 +4,7 @@ from database import SessionLocal, engine, Base
 from models import user, book, reservation
 from api.deps import get_db
 from sqlalchemy import text
-from api import books, reservations
+from api import books, reservations, emails
 
 # Crea las tablas en la base de datos (si no existen)
 try:
@@ -36,3 +36,4 @@ def check_db_connection(db: Session = Depends(get_db)):
     
 app.include_router(books.router)
 app.include_router(reservations.router)
+app.include_router(emails.router)

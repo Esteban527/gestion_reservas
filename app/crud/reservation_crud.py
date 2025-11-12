@@ -39,3 +39,13 @@ def get_user_and_book(db: Session, user_id: int, book_id: int):
         models_reservation.Reservation.book_id == book_id,
         models_reservation.Reservation.user_id == user_id
     ).first()
+
+def get_reservations(db: Session):
+    """
+    Obtiene una lista de todas las reservas con información del usuario
+    """
+    from models import user as models_user
+    return db.query(
+        models_reservation.Reservation,
+        models_user.User.email
+    ).join(models_user.User).all()

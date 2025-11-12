@@ -9,7 +9,27 @@ from api.deps import get_db
 
 router = APIRouter()
 
-@router.post("/reservations/", 
+@router.get("/reservations/",
+    tags=["Reservations"]
+)
+def read_reservations(db: Session = Depends(get_db)):
+    """
+    Obtiene una lista de todas las reservas con email del usuario.
+    """
+    results = crud_reservation.get_reservations(db)
+    return [
+        {
+            "id": res.id,
+            "user_id": res.user_id,
+            "user_email": email,
+            "book_id": res.book_id,
+            "reservation_date": res.reservation_date,
+            "expiry_date": res.expiry_date
+        }
+        for res, email in results
+    ]
+
+@router.post("/reservations/",
     response_model=schemas_reservation.Reservation, 
     tags=["Reservations"]
 )
