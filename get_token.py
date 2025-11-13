@@ -6,8 +6,6 @@ from dotenv import load_dotenv
 load_dotenv()
 CLIENT_ID = os.getenv("AZURE_CLIENT_ID")
 CLIENT_SECRET = os.getenv("AZURE_CLIENT_SECRET")
-# Asumimos que AZURE_TENANT_ID está configurado, pero usamos 'common'
-# para cuentas personales @outlook.com, que es el flujo más flexible.
 AUTHORITY = "https://login.microsoftonline.com/common/" 
 SCOPES = ["User.Read", "Mail.ReadWrite", "Mail.Send"] # Permisos delegados
 
@@ -27,13 +25,13 @@ def get_token_manually():
     
     webbrowser.open(auth_request_url)
     
-    # 1. Pedir el código en la terminal
+    # Pedir el código en la terminal
     authorization_code = input("COPIA la URL de redirección (localhost:8000/?code=...) \ny pega el código 'code=' aquí: ")
 
     if not authorization_code:
         raise Exception("Código de autorización vacío.")
 
-    # 2. Intercambiar el código por un token
+    # Intercambiar el código por un token
     token_response = client.acquire_token_by_authorization_code(
         code=authorization_code.split("code=")[1].split("&")[0],
         scopes=SCOPES,
