@@ -14,7 +14,7 @@ except Exception as e:
 
 app = FastAPI(
     title="Gestion de reservas de libros",
-    description="API para gestionar reservas de libros por email.",
+    description="API para gestionar reservas de libros por email."
 )
 
 @app.get("/", tags=["Health Check"])

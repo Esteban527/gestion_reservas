@@ -7,3 +7,5 @@ pydantic
 email-validator
 langchain
 langchain-google-genai
+msal
+httpx

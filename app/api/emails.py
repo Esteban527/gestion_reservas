@@ -1,21 +1,15 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
-from pydantic import BaseModel
 from .deps import get_db
-from services.email_orchestrator import process_email
+from services.email_orchestrator import process_emails_manually
 
 router = APIRouter()
 
-class EmailRequest(BaseModel):
-    email_body: str
-
-@router.post("/process-email", summary="Procesar correo simulado", description="Simula el procesamiento de un correo electrónico con solicitud en lenguaje natural.")
-def process_email_endpoint(request: EmailRequest, db: Session = Depends(get_db)):
+@router.post("/process-email-manual/",
+    tags=["Email"]
+)
+def process_email_manual(db: Session = Depends(get_db)):
     """
-    Recibe el cuerpo del correo simulado y devuelve la respuesta automática.
+    Realiza todo el proceso de recibir email, procesar peticion y dar respuesta final
     """
-    try:
-        response = process_email(db, request.email_body)
-        return {"response": response}
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Error procesando el correo: {str(e)}")
+    return process_emails_manually(db)

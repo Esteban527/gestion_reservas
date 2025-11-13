@@ -17,6 +17,8 @@ POSTGRES_PASSWORD=tu_password_seguro
 POSTGRES_DB=biblioteca_db
 DATABASE_URL=postgresql://postgres:tu_password_seguro@postgres/biblioteca_db
 GEMINI_API_KEY=tu_api_key_de_gemini
+AZURE_CLIENT_ID="tu_client_id"
+AZURE_CLIENT_SECRET="tu_client_secretT"
 ```
 
 ### 2. Ejecuta con Docker
